@@ -12,4 +12,4 @@ The photodiode signal is amplified and filtered by the MCP6004 opamp to improve 
 
 ## Block Diagram 
 
-![Individual Block Diagram](Indiv_Block.png)
+![Individual Block Diagram](Block_Diag_Final.png)
