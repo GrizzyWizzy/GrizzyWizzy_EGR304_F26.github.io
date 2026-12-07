@@ -108,8 +108,8 @@ The SFH4550 + SFH213 pair is ideal for a DIY heart rate sensor because it gives 
 
 ### Linear Regulator 5v
 ### MCP1700-5002E/TO Fixed Output Linear Regulator
+![](MCP1700.png)
 
-MCP1700.png
 
 * $0.63/each
 * [link to product](https://www.digikey.com/en/products/detail/microchip-technology/MCP1700-3302E-TO/652680)
@@ -126,8 +126,7 @@ The MCP1700 is an excellent low-power alternative for a heart-rate sensor system
 
 ### AMS1117-5.0 Fixed Output Linear Regulator
 
-AMS1117-5V.png
-
+![](AMS1117-5V.png)
 * $0.45/each
 * [Link to product](https://www.digikey.com/en/products/detail/evvo/AMS1117-5-0/24370130)
 
