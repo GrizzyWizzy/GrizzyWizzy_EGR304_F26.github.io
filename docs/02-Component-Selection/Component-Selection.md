@@ -103,32 +103,44 @@ The MCP6004 is a good op amp because it is low-power, rail-to-rail, and works wi
 ### Why the SFH4550 + SFH213 pair is the best IR choice
 The SFH4550 + SFH213 pair is ideal for a DIY heart rate sensor because it gives you a true analog photoplethysmography signal rather than a digital IR presence output. The SFH4550’s wide angle IR emission illuminates the skin evenly while the SFH213 photodiode produces a fast, linear current response that captures subtle blood‑volume changes accurately. Both parts are through hole, easy to mount on a custom PCB, and work perfectly with a transimpedance amplifier like the CA3140. This combination yields a clean, responsive waveform that can be filtered and amplified without fighting the limitations of slower phototransistors or demodulated IR receivers.
 
+*Note that the final design was not able to incorporate this IR pair as the signal was to week for the circuit. Final design used a OPB732 from TT electronics.
 
-### AO3400A N-Channel MOSFET
 
-![](2N7002.png)
+### Linear Regulator 5v
+### MCP1700-5002E/TO Fixed Output Linear Regulator
 
-* $0.18/each
-* [link to product](https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO3400A/1855786)
+MCP1700.png
 
-| Pros | Cons |
-| ------ | ------ |
-| Logic-level operation works from 3.3 V and 5 V GPIO pins | Small SOT-23 package can be difficult to hand-solder |
-| Very low RDS(on) for efficient switching | Limited power dissipation compared to larger MOSFETs |
-| Compact footprint ideal for custom PCB designs | Not suitable for high-power loads without thermal considerations |
-
-### 2N7002 N-Channel MOSFET
-
-![](2N7002.png)
-
-* $0.10/each
-* [link to product](https://www.digikey.com/en/products/detail/onsemi/2N7002LT1G/918072)
+* $0.63/each
+* [link to product](https://www.digikey.com/en/products/detail/microchip-technology/MCP1700-3302E-TO/652680)
 
 | Pros | Cons |
 | ------ | ------ |
-| Inexpensive and widely available | Higher RDS(on) than modern power MOSFETs |
-| Suitable for logic-level switching applications | Limited current handling capability |
-| Excellent for signal switching and low-power control circuits | Not ideal for driving high-current LEDs or motors |
+| Very low quiescent current (typically 1.6 µA) | Maximum output current limited to 250 mA |
+| Low dropout voltage improves battery life | Not suitable for high-current loads |
+| Requires only small external capacitors | Thermal performance limited in TO-92 package |
+| Excellent choice for portable and battery-powered devices | Less robust for large input-output voltage differences |
+
+#### Why the MCP1700 Was Selected
+The MCP1700 is an excellent low-power alternative for a heart-rate sensor system because it provides a clean, regulated 5 V supply while consuming extremely little operating current itself. This characteristic is particularly valuable if the device may eventually be battery powered. The regulator's low dropout voltage allows efficient operation even when the supply voltage begins to decrease. It also generates very little electrical noise, making it suitable for sensitive analog signal conditioning circuits such as the photodiode amplifier stage used in the heart-rate sensor. Its simplicity and low component count help reduce overall circuit complexity and PCB space requirements.
+
+### AMS1117-5.0 Fixed Output Linear Regulator
+
+AMS1117-5V.png
+
+* $0.45/each
+* [Link to product](https://www.digikey.com/en/products/detail/evvo/AMS1117-5-0/24370130)
+
+| Pros | Cons |
+| ------ | ------ |
+| Can supply up to 1 A output current | Higher quiescent current than many modern LDOs |
+| Dropout voltage lower than the LM7805 | Produces significant heat at high currents |
+| Widely available and inexpensive | Requires proper PCB copper area for heat dissipation |
+| Commonly used in embedded systems and development boards | Less efficient than switching regulators |
+
+#### Why the AMS1117-5.0 Was Selected
+The AMS1117-5.0 provides a regulated 5 V output while offering a lower dropout voltage than traditional 7805 regulators. This makes it useful in applications where the supply voltage is only slightly above 5 V. For a heart-rate sensor circuit, the AMS1117 can reliably power the op amp, sensor circuitry, and microcontroller while maintaining a stable voltage rail. Its higher current capability provides significant design margin for future circuit expansion, such as adding wireless communication modules or display components. The regulator's straightforward implementation and widespread use also make it easy to integrate into a custom PCB design.
+
 
 ### LM7805 Fixed Output Linear Regulator
 
