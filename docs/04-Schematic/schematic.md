@@ -3,6 +3,7 @@ title: Schematic
 ---
 ## Overview
 ![](HRTRateMonitorProject-10_19.png)
+*To note. Due to failures the Red boxes represent bypasses or removals of circuitry to get a signal through using OPB732 
 
 **1. IR Emitter and Photodiode — Detecting the Heartbeat**
 
